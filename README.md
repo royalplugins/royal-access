@@ -2,116 +2,196 @@
 
 # Royal Access
 
-**Free WordPress accessibility toolbar with 14 features, WCAG code fixes, contrast checker & statement generator.**
+**A free WordPress accessibility plugin: a toolbar for visitors and an audit of your posts and pages.**
 
-[![WordPress](https://img.shields.io/badge/WordPress-5.8+-21759B?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/royal-access/)
-[![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4?style=flat-square&logo=php)](https://www.php.net/)
-[![License](https://img.shields.io/badge/License-GPLv2-blue?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![Version](https://img.shields.io/badge/Version-1.0.5-C9A227?style=flat-square)](https://royalplugins.com/royal-access/)
-[![WP.org](https://img.shields.io/badge/Download-WordPress.org-21759B?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/royal-access/)
-
-[Download from WordPress.org](https://wordpress.org/plugins/royal-access/) · [Documentation](https://royalplugins.com/royal-access/) · [Royal Plugins](https://royalplugins.com)
+[WordPress.org](https://wordpress.org/plugins/royal-access/) · [Website](https://royalplugins.com/royal-access/) · [Docs](https://royalplugins.com/support/royal-access/)
 
 </div>
 
 ---
 
-Royal Access is a free WordPress accessibility plugin that adds a floating toolbar to your site with 14 user-facing features, 4 automatic code-level fixes, a contrast checker, and an accessibility statement generator. No account required, no external dependencies, no SaaS subscription.
+Small text, low contrast and images without descriptions make a site hard to use for many visitors, and the problems are easy to miss when you can read the page yourself. Royal Access gives visitors controls to adjust how your site looks, and shows you which posts and pages need fixing.
 
-**Not an overlay.** Unlike tools condemned by accessibility professionals and fined by the FTC, Royal Access does NOT reparse the DOM, does NOT interfere with screen readers, and does NOT inject AI-generated ARIA. It simply provides user controls that work WITH assistive technology.
+## Contents
 
-## Features
+- [At a glance](#at-a-glance)
+- [Let visitors adjust the page](#let-visitors-adjust-the-page)
+- [Make the toolbar fit your site](#make-the-toolbar-fit-your-site)
+- [Fix common theme problems](#fix-common-theme-problems)
+- [Find accessibility problems in your content](#find-accessibility-problems-in-your-content)
+- [Check your colors before you publish](#check-your-colors-before-you-publish)
+- [Publish an accessibility statement](#publish-an-accessibility-statement)
+- [Works with](#works-with)
+- [For developers](#for-developers)
+- [Getting started](#getting-started)
+- [Privacy and data](#privacy-and-data)
+- [Questions](#questions)
+- [Get Royal Access](#get-royal-access)
+- [About this repository](#about-this-repository)
 
-### Frontend Accessibility Toolbar
+## At a glance
 
-A floating button that opens a panel with 14 accessibility controls:
+| Area | What you get |
+|---|---|
+| Visitor toolbar | 14 controls for text, color, focus and motion |
+| Theme fixes | Skip link, focus outlines, pinch-to-zoom and clearer "Read more" links |
+| Content audit | Checks across your published posts and pages, with advice on each |
+| Contrast checker | AA and AAA results for any two colors |
+| Statement generator | A draft accessibility statement to review and publish |
+| Dashboard | A checklist of what is set up and what is left |
 
-- **Font Size** — Scale text up or down (5 levels)
-- **High Contrast** — Black background with white/yellow text
-- **Dark Mode** — Dark background with light text
-- **Dyslexia Font** — OpenDyslexic font for easier reading
-- **Line Height** — Increase line spacing for readability
-- **Letter Spacing** — Increase letter spacing
-- **Word Spacing** — Increase word spacing
-- **Highlight Links** — Underline and outline all links
-- **Big Cursor** — Larger mouse cursor
-- **Stop Animations** — Disable all animations and transitions
-- **Hide Images** — Dim images for distraction-free reading
-- **Monochrome** — Convert page to greyscale
-- **Reading Guide** — Horizontal highlight bar follows mouse
-- **Highlight Focus** — Extra-visible focus indicators
-- **Reset All** — Return to defaults
+## Let visitors adjust the page
 
-All preferences are saved in localStorage — no cookies, no server calls, fully GDPR-friendly.
+People read in different ways, and one design can't suit everyone. A floating button opens a panel where visitors change the page for themselves.
 
-### Automatic Code-Level Fixes
+| Control | What it does |
+|---|---|
+| Font Size | Scales text from 80% to 175% |
+| High Contrast | White text and yellow links on black |
+| Dark Mode | Light text on a dark background |
+| Dyslexia Font | Switches text to OpenDyslexic |
+| Line Height | Adds space between lines |
+| Letter Spacing | Adds space between letters |
+| Word Spacing | Adds space between words |
+| Highlight Links | Makes every link stand out |
+| Big Cursor | Enlarges the mouse pointer |
+| Stop Animations | Stops CSS animations and transitions |
+| Hide Images | Dims images to cut distraction |
+| Monochrome | Removes color from the page |
+| Reading Guide | A bar that follows the mouse or finger |
+| Highlight Focus | Marks the item selected by keyboard |
 
-Applied server-side via WordPress hooks — no user action needed:
+**Reset All** returns the page to normal. Choices are remembered on the visitor's next page and next visit.
 
-- **Skip-to-Content Link** — Keyboard-accessible link to skip navigation
-- **Focus Indicators** — Consistent `:focus-visible` outlines on all elements
-- **Viewport Zoom Fix** — Removes `user-scalable=no` so users can pinch-to-zoom
-- **Read More Context** — Adds post title to "Read more" links for screen readers
+## Make the toolbar fit your site
 
-### Admin Tools
+A toolbar shouldn't cover your chat button or clash with your design.
 
-- **Accessibility Checklist** — 8-item checklist showing which features are active
-- **Contrast Checker** — Verify your colors meet WCAG AA/AAA standards
-- **Statement Generator** — Generate an accessibility statement template (WCAG 2.1, 2.2, or EAA)
-- **Per-Feature Controls** — Enable/disable any toolbar feature individually
+- **Controls:** switch any of the 14 on or off. All are on by default.
+- **Position:** left or right side of the screen. The default is right.
+- **Button size:** small, medium or large.
+- **Colors:** set the background, text and accent colors.
+- **Who sees it:** hide it on mobile, or for logged-in administrators.
+- **Statement link:** add a link to your accessibility statement inside the panel.
 
-## Installation
+### Works from the keyboard
 
-### From WordPress.org (Recommended)
-1. Go to **Plugins > Add New** in your WordPress admin
-2. Search for "Royal Access"
-3. Click **Install Now** and then **Activate**
+Opening the panel moves focus into it, the Tab key stays inside, and Escape closes it.
 
-### Manual Installation
-1. Download from [WordPress.org](https://wordpress.org/plugins/royal-access/)
-2. Upload the `royal-access` folder to `/wp-content/plugins/`
-3. Activate through the **Plugins** menu
+## Fix common theme problems
 
-## Requirements
+Many themes leave out small things that keyboard and screen reader users depend on. Royal Access adds four fixes, each with its own switch. All are on by default.
 
-- WordPress 5.8+
-- PHP 7.4+
+| Fix | What changes |
+|---|---|
+| Skip link | Keyboard users can jump past the menu to the main content. This is for classic themes, as block themes already have one |
+| Focus outlines | The selected link, button or field gets a visible outline |
+| Pinch-to-zoom | Visitors can zoom on phones where the theme blocks it |
+| "Read more" links | Screen readers hear the post title along with "Read more" |
 
-## Why Royal Access?
+## Find accessibility problems in your content
 
-- **100% free** — Every feature, no upsells, no locked Pro tier
-- **No account required** — Install and activate, that's it
-- **No external dependencies** — All assets are local, no CDN calls
-- **Lightweight** — Under 60KB total frontend assets
-- **Privacy-first** — No cookies, no tracking, localStorage only
-- **Not an overlay** — Works WITH screen readers, not against them
-- **Keyboard navigable** — The toolbar itself is fully keyboard-accessible
-- **Translation-ready** — All strings are internationalized
+Even with a good theme, problems creep in as people add posts. The audit checks each published post and page with its blocks, patterns and shortcodes rendered, so it sees what visitors see.
 
-## Free WordPress Tools
+| Area | What it looks for |
+|---|---|
+| Images | Missing alt text |
+| Images | Empty alt text on images not marked as decorative |
+| Featured images | No alt text in the Media Library |
+| Headings | More than one H1 |
+| Headings | Skipped levels, such as H2 straight to H4 |
+| Links | No text for a screen reader to announce |
+| Links | Vague text, such as "click here" or "learn more" |
+| Links | A raw web address used as the link text |
+| Page language | Missing, or different from your WordPress language |
 
-- [WordPress Security Scanner](https://royalplugins.com/tools/wordpress-security-scanner/) — Scan your WordPress site for vulnerabilities
-- [Schema Validator](https://royalplugins.com/tools/schema-validator/) — Validate your structured data markup
-- [SERP Preview](https://royalplugins.com/tools/serp-preview/) — Preview how your pages look in Google search results
-- [Meta Tag Checker](https://royalplugins.com/tools/meta-tag-checker/) — Analyze your page meta tags
+Each problem comes with a "How to fix" note and a link to the post. Large sites are checked in batches of 100, so the audit doesn't have to finish in one request.
 
-## About Royal Plugins
+## Check your colors before you publish
 
-Royal Access is built by [Royal Plugins](https://royalplugins.com) — lightweight, security-first WordPress plugins built with clean code.
+Pale gray text can look fine to a designer and be unreadable to a visitor. Enter a text color and a background color to see the contrast ratio, and whether it passes AA and AAA for normal and large text.
 
-Check out our other free plugins:
-- [GuardPress](https://github.com/royalplugins/guardpress) — WordPress security hardening
-- [SiteVault Lite](https://wordpress.org/plugins/sitevault-backup-restore-migration/) — Free WordPress backups with one-click restore
-- [RoyalComply](https://github.com/royalplugins/royal-comply) — Cookie compliance with real script blocking
-- [Royal Ledger](https://github.com/royalplugins/royal-ledger) — Track site costs and store license keys
-- [Royal Links](https://wordpress.org/plugins/royal-links/) — Link management and tracking
-- [Royal SMTP](https://github.com/royalplugins/royal-smtp) — Simple, reliable SMTP email
-- [Royal MCP](https://wordpress.org/plugins/royal-mcp/) — AI platform integration for WordPress
+## Publish an accessibility statement
 
-## Disclaimer
+Some organizations are expected to publish a statement, and a blank page is a hard place to start. Enter your site name and contact email, choose a standard and copy the draft.
 
-Royal Access is provided as-is without warranty of any kind. While it helps improve your site's accessibility, it does not guarantee full WCAG, ADA, or EAA compliance. A comprehensive accessibility audit by a qualified professional is recommended.
+- **Standards:** WCAG 2.2 AA, WCAG 2.1 AA or the European Accessibility Act.
+- **What it covers:** your commitment, the standard you aim for, the tools switched on, how to send feedback and the date.
+- **Linking:** pick your statement page in Settings and the toolbar links to it.
 
-## License
+The draft is a template. Review it and edit it so that it describes your site truthfully.
 
-Royal Access is licensed under the [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html).
+## Works with
+
+| Category | Supported |
+|---|---|
+| Themes | Block themes and classic themes |
+| Caching | Page caching, as visitor choices are applied in the browser |
+| Content | Blocks, patterns and shortcodes in posts and pages |
+| Devices | Mouse, touch and keyboard |
+
+## For developers
+
+| Filter | Use it to |
+|---|---|
+| `raccess_audit_post_types` | Add custom post types to the audit, which covers posts and pages by default |
+| `raccess_audit_max_rows` | Change how many results are listed per check. The default is 200 |
+
+To audit a custom post type as well:
+
+```php
+add_filter( 'raccess_audit_post_types', function ( $types ) {
+    $types[] = 'portfolio';
+    return $types;
+} );
+```
+
+## Getting started
+
+1. In WordPress, go to **Plugins > Add New**, search for Royal Access, then install and activate it. The toolbar appears straight away.
+2. Open **Royal Access > Settings** to choose the controls, position and colors.
+3. Run **Royal Access > Accessibility Audit** and work through the results.
+4. Create your statement, publish it as a page and select that page in Settings.
+5. Go back to **Royal Access > Dashboard** to see what is left on the checklist.
+
+## Privacy and data
+
+- Visitor choices are saved in their own browser and never sent to your server.
+- The toolbar sets no cookies.
+- The dyslexia font is part of the plugin. It loads from your own site, and only when a visitor turns it on.
+- No outside service is contacted. The audit makes one request, to your own front page, to check its language.
+- Uninstalling removes the plugin's settings and audit results. On a multisite network, that covers every site.
+
+## Questions
+
+**Will this make my site WCAG or ADA compliant?**
+No. No plugin can promise that. Royal Access helps with common issues, but compliance needs a manual review by a qualified person.
+
+**Does the audit change my content?**
+No. It only reports what it finds, and you decide what to edit.
+
+**Will it slow my site down?**
+The toolbar's styles and script come to about 8 KB when compressed.
+
+**Can I use the audit without the toolbar?**
+Yes. Turn the toolbar off in Settings and the audit and theme fixes still work.
+
+**Can it write alt text for me?**
+No. It shows you which images need alt text, and you write the description.
+
+**Does the audit catch everything?**
+No. It covers the checks listed above. Things like video captions, form labels and reading order need a person to test them.
+
+## Get Royal Access
+
+Royal Access is free, with no account and no paid tier. **[Download it from WordPress.org](https://wordpress.org/plugins/royal-access/)**
+
+**Requirements:** WordPress 5.8 or later, PHP 7.4 or later.
+
+## About this repository
+
+This repository holds Royal Access source code under the GPLv2 or later license. For the current release, install from [WordPress.org](https://wordpress.org/plugins/royal-access/).
+
+---
+
+More from Royal Plugins: [Royal MCP](https://github.com/royalplugins/royal-mcp) · [SiteVault](https://github.com/royalplugins/sitevault-lite) · [Royal Links](https://github.com/royalplugins/royal-links) · [Royal SMTP](https://github.com/royalplugins/royal-smtp) · [All plugins](https://royalplugins.com/plugins/)
